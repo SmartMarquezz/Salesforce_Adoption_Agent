@@ -1,0 +1,17 @@
+{
+  "orgName": "Customer Success Agent",
+  "edition": "Enterprise",
+  "features": [
+    "EnableSetPasswordInApi",
+    "ServiceCloud"
+  ],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    }
+  }
+}
+

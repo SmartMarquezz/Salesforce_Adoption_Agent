@@ -1,0 +1,116 @@
+<template>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h2>📊 Team Utilization Dashboard</h2>
+            <div class="overall-score">
+                <div class="gauge-container">
+                    <div class="gauge" style={gaugeFillStyle}>
+                        <div class="gauge-inner">
+                            <span class="gauge-value">{overallUtilizationScore}%</span>
+                            <span class="gauge-label">Utilization</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="score-details">
+                    <div class="score-item">
+                        <span class="label">Level:</span>
+                        <span class="value {utilizationLevelClass}">{overallUtilizationLevel}</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">ROI:</span>
+                        <span class="value">{averageROI}%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Total Users:</span>
+                        <span class="value">{totalUsers}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Distribution Chart -->
+        <div class="chart-section">
+            <h3>Risk Distribution</h3>
+            <div class="risk-chart">
+                <template for:each={riskDistributionDataWithStyles} for:item="risk">
+                    <div key={risk.label} class="risk-bar">
+                        <div class="risk-bar-fill" style={risk.barStyle}></div>
+                        <div class="risk-bar-label">
+                            <span class="risk-label">{risk.label}</span>
+                            <span class="risk-value">{risk.value}</span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- User Utilization Bar Chart -->
+        <div class="chart-section">
+            <h3>User Utilization Scores</h3>
+            <div class="bar-chart-container">
+                <template for:each={barChartDataWithStyles} for:item="user">
+                    <div key={user.label} class="bar-chart-item">
+                        <div class="bar-label">{user.label}</div>
+                        <div class="bar-wrapper">
+                            <div class="bar-fill" style={user.barStyle}></div>
+                            <span class="bar-value">{user.value}%</span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- User Details Table -->
+        <div class="table-section">
+            <h3>All Users Analysis</h3>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Utilization</th>
+                        <th>Engagement</th>
+                        <th>Feature Usage</th>
+                        <th>Risk Level</th>
+                        <th>ROI Score</th>
+                        <th>Needs Training</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={usersWithScores} for:item="user">
+                        <tr key={user.userId}>
+                            <td>{user.userName}</td>
+                            <td>{user.userEmail}</td>
+                            <td>
+                                <span class="score-badge score-{user.utilizationLevel?.toLowerCase()?.replace(' ', '-')}">
+                                    {user.utilizationScore}%
+                                </span>
+                            </td>
+                            <td>
+                                <span class="score-badge">{user.engagementScore}%</span>
+                            </td>
+                            <td>
+                                <span class="score-badge">{user.featureUsageScore}%</span>
+                            </td>
+                            <td>
+                                <span class="risk-badge risk-{user.utilizationLevel?.toLowerCase()?.replace(' ', '-')}">
+                                    {user.utilizationLevel}
+                                </span>
+                            </td>
+                            <td>{user.roiScore}%</td>
+                            <td>
+                                <template if:true={user.needsTraining}>
+                                    <span class="training-badge">Yes</span>
+                                </template>
+                                <template if:false={user.needsTraining}>
+                                    <span class="training-badge no-training">No</span>
+                                </template>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>
+

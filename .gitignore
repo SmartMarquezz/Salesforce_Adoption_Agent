@@ -1,0 +1,29 @@
+# Logs
+logs
+*.log
+
+# Salesforce
+.sfdx/
+.sf/
+.localdevserver/
+# Note: meta.xml files are required for Salesforce deployments, so they should be committed
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test results
+coverage/
+test-results/
+
+# Temporary deployment files
+deployment.zip
+deployment_log.txt
+

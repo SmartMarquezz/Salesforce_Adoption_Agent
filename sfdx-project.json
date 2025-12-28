@@ -1,0 +1,19 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "Customer Success Agent",
+      "versionName": "ver 1.0.0",
+      "versionNumber": "1.0.0.NEXT"
+    }
+  ],
+  "name": "SalesforceAdoptionAgent",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "60.0",
+  "packageAliases": {
+    "CustomerSuccessAgent": "0Ho..."
+  }
+}
+

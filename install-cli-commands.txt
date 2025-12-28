@@ -1,0 +1,21 @@
+# Install Salesforce CLI - Choose ONE method:
+
+# Method 1: Download from website (Recommended for macOS)
+# Go to: https://developer.salesforce.com/tools/salesforcecli
+# Download macOS installer and run it
+
+# Method 2: If you have Homebrew
+brew install salesforce-cli
+
+# Method 3: If you have Node.js/npm
+npm install -g @salesforce/cli
+
+# After installation, verify:
+sf --version
+
+# Then authenticate:
+cd "/Users/ericmarquez/Salesforce Agent"
+sf org login web --alias MyOrg --set-default
+
+# Then deploy:
+sf project deploy start --source-dir force-app --target-org MyOrg

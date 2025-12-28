@@ -1,0 +1,85 @@
+<template>
+    <div class="dashboard-content">
+        <!-- Overall Risk Score -->
+        <div class="overall-risk-section">
+            <div class="risk-header">
+                <h4>Overall Churn Risk</h4>
+                <span class={riskLevelClass}>{overallRiskLevel}</span>
+            </div>
+            <div class="gauge-container">
+                <div class="gauge-simple">
+                    <div class="gauge-bar" style={gaugeFillStyle}>
+                        <span class="gauge-text">{overallRiskScore}%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="risk-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Total Customers</div>
+                    <div class="stat-value">{totalCustomers}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Breakdown -->
+        <div class="risk-breakdown-section">
+            <h4>Risk Breakdown</h4>
+            <div class="risk-breakdown">
+                <div class="breakdown-item high">
+                    <div class="breakdown-label">High Risk</div>
+                    <div class="breakdown-value">{highRiskCount}</div>
+                </div>
+                <div class="breakdown-item medium">
+                    <div class="breakdown-label">Medium Risk</div>
+                    <div class="breakdown-value">{mediumRiskCount}</div>
+                </div>
+                <div class="breakdown-item low">
+                    <div class="breakdown-label">Low Risk</div>
+                    <div class="breakdown-value">{lowRiskCount}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top High-Risk Customers -->
+        <template if:true={hasCustomerDetails}>
+            <div class="customers-section">
+                <h4>Top High-Risk Customers</h4>
+                <div class="customers-list">
+                    <template for:each={customerDetailsWithFlags} for:item="customer">
+                        <div key={customer.accountId} class="customer-item">
+                            <div class="customer-header">
+                                <div class="customer-name">{customer.accountName}</div>
+                                <template if:true={customer.riskLevel}>
+                                    <template if:false={customer.isLowRisk}>
+                                        <template if:true={customer.isHighRisk}>
+                                            <span class="badge-high">{customer.riskLevel}</span>
+                                        </template>
+                                        <template if:false={customer.isHighRisk}>
+                                            <span class="badge-medium">{customer.riskLevel}</span>
+                                        </template>
+                                    </template>
+                                    <template if:true={customer.isLowRisk}>
+                                        <span class="badge-low">{customer.riskLevel}</span>
+                                    </template>
+                                </template>
+                            </div>
+                            <div class="customer-risk-score">Risk Score: {customer.riskScore}%</div>
+                            <template if:true={customer.riskFactors}>
+                                <template if:true={customer.riskFactors.length}>
+                                    <div class="risk-factors">
+                                        <template for:each={customer.riskFactors} for:item="factor">
+                                            <div key={factor} class="risk-factor">
+                                                • {factor}
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>
+

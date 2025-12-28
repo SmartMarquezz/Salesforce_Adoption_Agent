@@ -1,0 +1,298 @@
+.dashboard-container {
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 8px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e0e5ee;
+    padding-bottom: 1rem;
+}
+
+.dashboard-header h2 {
+    margin: 0 0 1rem 0;
+    color: #16325c;
+    font-size: 1.5rem;
+}
+
+.overall-score {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.gauge-container {
+    flex-shrink: 0;
+}
+
+.gauge {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 8px solid #e0e5ee;
+}
+
+.gauge-inner {
+    text-align: center;
+    z-index: 1;
+}
+
+.gauge-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #16325c;
+}
+
+.gauge-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #706e6b;
+    margin-top: 0.25rem;
+}
+
+.score-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.score-item {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.score-item .label {
+    font-weight: 600;
+    color: #706e6b;
+    min-width: 80px;
+}
+
+.score-item .value {
+    color: #16325c;
+    font-weight: 500;
+}
+
+.utilization-high {
+    color: #04844b;
+}
+
+.utilization-medium {
+    color: #ffb75d;
+}
+
+.utilization-low {
+    color: #c23934;
+}
+
+.chart-section {
+    margin-bottom: 2rem;
+}
+
+.chart-section h3 {
+    margin: 0 0 1rem 0;
+    color: #16325c;
+    font-size: 1.125rem;
+}
+
+.risk-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.risk-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 40px;
+    background: #f3f2f2;
+    border-radius: 4px;
+    padding: 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.risk-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.risk-bar-label {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    z-index: 1;
+}
+
+.risk-label {
+    font-weight: 600;
+    color: #16325c;
+}
+
+.risk-value {
+    font-weight: bold;
+    color: #16325c;
+}
+
+.bar-chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.bar-chart-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 30px;
+}
+
+.bar-label {
+    min-width: 150px;
+    font-size: 0.875rem;
+    color: #16325c;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.bar-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    height: 30px;
+    background: #f3f2f2;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    min-width: 2px;
+}
+
+.bar-value {
+    position: absolute;
+    right: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #16325c;
+    z-index: 1;
+}
+
+.table-section {
+    margin-top: 2rem;
+}
+
+.table-section h3 {
+    margin: 0 0 1rem 0;
+    color: #16325c;
+    font-size: 1.125rem;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.user-table thead {
+    background: #f3f2f2;
+}
+
+.user-table th {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: #16325c;
+    border-bottom: 2px solid #e0e5ee;
+}
+
+.user-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e0e5ee;
+    color: #706e6b;
+}
+
+.user-table tbody tr:hover {
+    background: #fafaf9;
+}
+
+.score-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.score-high-risk {
+    background: #feded8;
+    color: #c23934;
+}
+
+.score-medium-risk {
+    background: #fff4e5;
+    color: #ffb75d;
+}
+
+.score-low-risk {
+    background: #d7f7e5;
+    color: #04844b;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.risk-high-risk {
+    background: #feded8;
+    color: #c23934;
+}
+
+.risk-medium-risk {
+    background: #fff4e5;
+    color: #ffb75d;
+}
+
+.risk-low-risk {
+    background: #d7f7e5;
+    color: #04844b;
+}
+
+.training-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    background: #c23934;
+    color: #ffffff;
+}
+
+.training-badge.no-training {
+    background: #04844b;
+}
+

@@ -1,0 +1,97 @@
+<template>
+    <!-- Floating Button - Only show when not in Utility Bar -->
+    <template if:false={isUtilityBar}>
+        <div class="agent-button" onclick={togglePanel}>
+            <lightning-icon icon-name="standard:bot" size="medium" alternative-text="Salesforce Adoption Agent"></lightning-icon>
+        </div>
+    </template>
+
+    <!-- Chat Panel -->
+    <template if:true={isOpen}>
+        <div class="agent-panel">
+            <div class="panel-header">
+                <h2>Salesforce Adoption Agent</h2>
+                <lightning-button-icon 
+                    icon-name="utility:close" 
+                    alternative-text="Close" 
+                    onclick={togglePanel}
+                    class="close-button">
+                </lightning-button-icon>
+            </div>
+
+            <!-- Dashboard View -->
+            <template if:true={showDashboard}>
+                <div class="dashboard-container">
+                    <div class="dashboard-header">
+                        <h3>Team Utilization Dashboard</h3>
+                        <lightning-button 
+                            label="Close" 
+                            onclick={closeDashboard}
+                            variant="neutral">
+                        </lightning-button>
+                    </div>
+                    <template if:true={isUtilizationData}>
+                        <c-utilization-dashboard 
+                            dashboard-data={dashboardData}>
+                        </c-utilization-dashboard>
+                    </template>
+                    <template if:false={isUtilizationData}>
+                        <c-churn-risk-dashboard 
+                            dashboard-data={dashboardData}>
+                        </c-churn-risk-dashboard>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Chat View -->
+            <template if:false={showDashboard}>
+                <div class="chat-messages">
+                    <template for:each={messages} for:item="message">
+                        <template if:true={message.isUser}>
+                            <div key={message.index} class="message user-message">
+                                <div class="message-content">
+                                    <template if:true={message.text}>
+                                        {message.text}
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={message.isUser}>
+                            <div key={message.index} class="message bot-message">
+                                <div class="message-content">
+                                    <template if:true={message.text}>
+                                        {message.text}
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:true={isLoading}>
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="chat-input">
+                    <lightning-input 
+                        type="text" 
+                        placeholder="Ask about team utilization..."
+                        value={currentQuery}
+                        onchange={handleInputChange}
+                        onkeypress={handleKeyPress}
+                        class="input-field">
+                    </lightning-input>
+                    <lightning-button 
+                        label="Send" 
+                        onclick={handleSend}
+                        variant="brand"
+                        disabled={isLoading}>
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>
